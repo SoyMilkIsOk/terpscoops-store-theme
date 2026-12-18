@@ -1,0 +1,10 @@
+{%- assign today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- if today >= 20261218 and today <= 20261225 -%}
+  {%- if announcement -%}
+    I’m on holiday through December 25. Orders placed now will ship after that.
+  {%- else -%}
+    Ships after December 25
+  {%- endif -%}
+{%- elsif announcement != true -%}
+  Ships{% if show_origin %} from {{ settings.origin_city | default: 'Boulder, CO' }}{% endif %} in 1–2 business days
+{%- endif -%}

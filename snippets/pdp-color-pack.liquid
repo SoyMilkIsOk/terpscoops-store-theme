@@ -73,7 +73,7 @@
                 <span class="aero-muted" style="font-family:var(--font-mono);font-size:0.84rem;">{{ unit_cents | money }} / scoop</span>
               {%- endif -%}
             </div>
-            <div class="aero-muted" style="font-size:0.84rem;margin-top:0.35rem;">Ships from {{ settings.origin_city | default: 'Boulder, CO' }} in 1–2 business days · Free US shipping over ${{ settings.cart_free_shipping_threshold | default: 35 }}</div>
+            <div class="aero-muted" style="font-size:0.84rem;margin-top:0.35rem;">{% render 'shipping-message', show_origin: true %} · Free US shipping over ${{ settings.cart_free_shipping_threshold | default: 35 }}</div>
 
             <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}" style="margin-top:0.5rem;">
               {{ product.metafields.judgeme.badge }}

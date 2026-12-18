@@ -1,4 +1,11 @@
-{%- if section.blocks.size > 0 -%}
+{%- capture shipping_notice -%}{% render 'shipping-message', announcement: true %}{%- endcapture -%}
+{%- if shipping_notice != empty -%}
+  <div class="aero-announcement" role="region" aria-label="Shipping update">
+    <div class="page-width aero-announcement__inner">
+      <span class="aero-announcement__slide is-active">{{ shipping_notice }}</span>
+    </div>
+  </div>
+{%- elsif section.blocks.size > 0 -%}
   <div class="aero-announcement" role="region" aria-label="Store announcements" data-announcement-rotator>
     <div class="page-width aero-announcement__inner">
       <div class="aero-announcement__viewport" aria-live="polite">
